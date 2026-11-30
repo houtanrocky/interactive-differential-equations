@@ -1,0 +1,7 @@
+node_modules/
+dist/
+resources/
+*.tar.gz
+.npm-cache/
+.playwright-mcp/
+outputs/
