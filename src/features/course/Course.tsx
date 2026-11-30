@@ -13,10 +13,11 @@ const views = [
 const progressKey = 'fieldwork-practice-v1'
 
 function readRoute() {
-  const [module, view] = window.location.hash.slice(1).split('/')
+  const [module, view, question] = window.location.hash.slice(1).split('/')
   return {
     module: moduleIds.find(id => id === module) ?? 'first',
     view: views.find(item => item.id === view)?.id ?? 'explore',
+    question,
   }
 }
 
@@ -97,7 +98,10 @@ export function Course() {
             </nav>
             {route.view === 'explore' && <ExploreView key={route.module} module={route.module} />}
             {route.view === 'learn' && <LessonView key={route.module} module={route.module} />}
-            {route.view === 'practice' && <PracticeView key={route.module} module={route.module} solved={solved} onSolve={recordSolved} />}
+            {route.view === 'practice' && (
+              <PracticeView key={route.module + '/' + (route.question ?? '')} module={route.module}
+                initialQuestionId={route.question} solved={solved} onSolve={recordSolved} />
+            )}
           </div>
         </main>
       </div>

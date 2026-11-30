@@ -1,25 +1,31 @@
 ﻿import { useState } from 'react'
+import { MathText } from '../../shared/math/MathText'
 import type { ModuleId } from '../course/modules'
 import { ReadingGuide } from '../course/ReadingGuide'
 import { questions } from './questions'
 
-export function PracticeView({ module, solved, onSolve }: {
+export function PracticeView({ module, initialQuestionId, solved, onSolve }: {
   module: ModuleId
+  initialQuestionId?: string
   solved: string[]
   onSolve: (id: string) => void
 }) {
   const list = questions[module]
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(() => Math.max(0, list.findIndex(item => item.id === initialQuestionId)))
   const [answer, setAnswer] = useState<number>()
+  const [draft, setDraft] = useState('')
   const [hint, setHint] = useState(false)
   const [revealed, setRevealed] = useState(false)
   const question = list[index]
-  const correct = answer === question.correct
+  const choiceQuestion = 'options' in question ? question : undefined
+  const correct = choiceQuestion !== undefined && answer === choiceQuestion.correct
   const solutionVisible = correct || revealed
+  const alreadySolved = solved.includes(question.id)
 
   function goTo(next: number) {
     setIndex(next)
     setAnswer(undefined)
+    setDraft('')
     setHint(false)
     setRevealed(false)
   }
@@ -27,7 +33,7 @@ export function PracticeView({ module, solved, onSolve }: {
   return (
     <section className="card reading">
       <div className="practice-header">
-        <div className="quiz-status">Question {index + 1} of {list.length}{solved.includes(question.id) && ' · Solved'}</div>
+        <div className="quiz-status">Question {index + 1} of {list.length}{alreadySolved && ' · Solved'}</div>
         <label className="question-picker">
           Jump to question
           <select value={index} onChange={event => goTo(Number(event.currentTarget.value))}>
@@ -37,23 +43,28 @@ export function PracticeView({ module, solved, onSolve }: {
           </select>
         </label>
       </div>
-      <h2 className="question-title">{question.prompt}</h2>
-      <div className="options" role="group" aria-label="Answers">
-        {question.options.map((option, choice) => (
+      <h2 className="question-title"><MathText text={question.prompt} /></h2>
+      {choiceQuestion ? <div className="options" role="group" aria-label="Answers">
+        {choiceQuestion.options.map((option, choice) => (
           <button key={option} className="choice" aria-pressed={answer === choice} disabled={revealed}
-            data-result={solutionVisible && choice === question.correct ? 'correct' : answer === choice ? 'wrong' : undefined}
+            data-result={solutionVisible && choice === choiceQuestion.correct ? 'correct' : answer === choice ? 'wrong' : undefined}
             onClick={() => {
               setAnswer(choice)
-              if (choice === question.correct) onSolve(question.id)
+              if (choice === choiceQuestion.correct) onSolve(question.id)
             }}>
-            {option}
+            <MathText text={option} />
           </button>
         ))}
-      </div>
+      </div> : (
+        <label className="proof-draft">
+          Your solution
+          <textarea rows={4} value={draft} onChange={event => setDraft(event.currentTarget.value)} />
+        </label>
+      )}
       <p className="feedback" aria-live="polite">
         {correct ? 'Correct.' : revealed ? 'Answer revealed.' : answer !== undefined && 'Try again or use the hint.'}
       </p>
-      {hint && <p className="muted">{question.hint}</p>}
+      {hint && <p className="muted"><MathText text={question.hint} /></p>}
       <div className="quiz-nav">
         <button className="action" disabled={index === 0} onClick={() => goTo(index - 1)}>Previous</button>
         <button className="action" aria-expanded={hint} onClick={() => setHint(current => !current)}>{hint ? 'Hide hint' : 'Show hint'}</button>
@@ -66,10 +77,15 @@ export function PracticeView({ module, solved, onSolve }: {
       {solutionVisible && (
         <div className="worked-answer">
           <h3>Worked answer</h3>
-          <code className="formula">{question.options[question.correct]}</code>
+          <div className="formula"><MathText text={'answer' in question ? question.answer : question.options[question.correct]} /></div>
           <ol>
-            {question.steps.map(step => <li key={step}>{step}</li>)}
+            {question.steps.map(step => <li key={step}><MathText text={step} /></li>)}
           </ol>
+          {!choiceQuestion && (
+            <button type="button" className="action" disabled={alreadySolved} onClick={() => onSolve(question.id)}>
+              {alreadySolved ? 'Marked as solved' : 'Mark as solved'}
+            </button>
+          )}
         </div>
       )}
       <ReadingGuide module={module} />

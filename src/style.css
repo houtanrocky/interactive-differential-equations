@@ -67,9 +67,9 @@ h2 { font-size: 1.125rem; letter-spacing: -.02em; }
 .plot-card { overflow: hidden; }
 .plot-wrap { margin: 0 13px; background: #111715; border: 1px solid #29352e; border-radius: 7px; overflow: hidden; }
 canvas { display: block; width: 100%; height: clamp(240px, 34vh, 360px); touch-action: pan-y; }
-.equation { border-top: 1px solid var(--line); margin-top: 12px; padding: 10px 17px; color: #d3ddd4; font: .9rem/1.6 var(--mono); overflow-wrap: anywhere; min-height: 45px; }
+.equation { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; border-top: 1px solid var(--line); margin-top: 12px; padding: 10px 17px; color: #d3ddd4; font-size: .9rem; overflow-x: auto; min-height: 45px; }
 .legend { display: flex; flex-wrap: wrap; gap: 9px; padding: 10px 17px 0; font-size: .75rem; color: var(--muted); }
-.legend span { display: flex; align-items: center; gap: 5px; }
+.legend > span { display: flex; align-items: center; gap: 5px; }
 .legend i { display: inline-block; height: 2px; width: 13px; background: var(--accent); }
 .legend .secondary { background: #69c5af; }
 .legend .field { background: #667d70; }
@@ -92,7 +92,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); margin: 4px 0 0; c
 .reading { padding: 20px 23px; margin-bottom: 12px; }
 .reading h2 { margin-bottom: 8px; }
 .reading p { color: #c4cfc7; margin: 6px 0; }
-.formula { display: block; margin: 12px 0; background: #111715; border-left: 2px solid var(--accent); border-radius: 3px; padding: 10px 12px; color: #e2f1d7; font: .94rem/1.6 var(--mono); overflow-wrap: anywhere; }
+.formula { display: block; margin: 12px 0; background: #111715; border-left: 2px solid var(--accent); border-radius: 3px; padding: 10px 12px; color: #e2f1d7; overflow-x: auto; }
 details { border-top: 1px solid var(--line); padding: 10px 0 3px; margin-top: 12px; }
 summary { color: var(--accent); cursor: pointer; }
 .quiz-status { color: var(--accent); font: .8rem var(--mono); }
@@ -149,3 +149,16 @@ summary { color: var(--accent); cursor: pointer; }
 .worked-answer h3 { font-size: 1rem; }
 .worked-answer ol, .reading-guide ul { padding-left: 1.4em; }
 .worked-answer li + li, .reading-guide li + li { margin-top: 6px; }
+.proof-draft { display: grid; gap: 6px; margin-top: 14px; color: var(--muted); font-size: .88rem; }
+.proof-draft textarea {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #151b18;
+  color: var(--text);
+  font: .9rem/1.5 var(--mono);
+}
+.practice-link { display: inline-flex; align-items: center; margin-top: 8px; }
