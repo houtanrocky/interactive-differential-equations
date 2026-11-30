@@ -1,4 +1,5 @@
-﻿import { modules, type ModuleId } from '../course/modules'
+﻿import type { ModuleId } from '../course/modules'
+import { ReadingGuide } from '../course/ReadingGuide'
 
 interface Step {
   title: string
@@ -64,7 +65,7 @@ export function LessonView({ module }: { module: ModuleId }) {
         <h2>{lesson.extension.title}</h2>
         <p>{lesson.extension.explanation}</p>
         <code className="formula">{lesson.extension.formula}</code>
-        <p className="source">Reading guide · Boyce, DiPrima &amp; Meade, <cite>Elementary Differential Equations and Boundary Value Problems</cite>, 11th ed., {modules[module].source}.</p>
+        <ReadingGuide module={module} />
       </article>
     </>
   )

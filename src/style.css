@@ -132,3 +132,20 @@ summary { color: var(--accent); cursor: pointer; }
 
 .example-heading { margin-top: 20px; font-size: 1rem; }
 .reading .source { color: var(--muted); font-size: .82rem; margin-top: 16px; }
+.practice-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.question-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 100%; color: var(--muted); font-size: .88rem; }
+.question-picker select {
+  max-width: 100%;
+  min-height: 37px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #151b18;
+  color: var(--text);
+  font: inherit;
+}
+.choice:disabled { cursor: default; }
+.worked-answer { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.worked-answer h3 { font-size: 1rem; }
+.worked-answer ol, .reading-guide ul { padding-left: 1.4em; }
+.worked-answer li + li, .reading-guide li + li { margin-top: 6px; }

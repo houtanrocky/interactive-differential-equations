@@ -1,7 +1,8 @@
 ﻿import { useEffect, useState } from 'react'
 import { ExploreView } from '../explore/ExploreView'
 import { LessonView } from '../learn/LessonView'
-import { PracticeView, questionIds } from '../practice/PracticeView'
+import { PracticeView } from '../practice/PracticeView'
+import { questionIds } from '../practice/questions'
 import { moduleIds, modules, type ModuleId } from './modules'
 
 const views = [
